@@ -23,6 +23,9 @@ public class TaskThreeTests {
     @Autowired
     private FileLoader fileLoader;
 
+    @Autowired
+    private com.jpmc.midascore.repository.UserRepository userRepository;
+
     @Test
     void task_three_verifier() throws InterruptedException {
         userPopulator.populate();
@@ -38,6 +41,15 @@ public class TaskThreeTests {
         logger.info("----------------------------------------------------------");
         logger.info("use your debugger to find out what waldorf's balance is after all transactions are processed");
         logger.info("kill this test once you find the answer");
+
+        for (com.jpmc.midascore.entity.UserRecord user : userRepository.findAll()) {
+            if ("waldorf".equals(user.getName())) {
+                logger.info("------------------------------------------------------");
+                logger.info("WALDORF'S FINAL BALANCE IS: " + user.getBalance());
+                logger.info("------------------------------------------------------");
+            }
+        }
+        
         while (true) {
             Thread.sleep(20000);
             logger.info("...");
